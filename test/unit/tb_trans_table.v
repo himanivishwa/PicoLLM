@@ -45,14 +45,13 @@ module tb_transition_table;
                 
             end
 
-            if (errors == 0) begin
-                $display("PASS!!!!!!");
-            end
-
-            else $display("FAILED ERRORS = %0d",errors);
-            $finish;
-
         end
+
+        if (errors != 0) begin
+            $fatal(1, "FAILED ERRORS = %0d", errors);
+        end
+        $display("PASS!!!!!!");
+        $finish;
 
     end
 
