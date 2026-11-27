@@ -11,8 +11,8 @@ module step_edge(
 
     reg[2:0] sync;
 
-    always @(posedge clk or negedge rst_n)begin
-        if(!rst_n) sync <= 3'b000;
+    always @(posedge clk or negedge rst_n)begin    //postive edge of clock or when reset goes lows
+        if(!rst_n) sync <= 3'b000;                 // when rst is low 
         else sync <= {sync[1:0],step_in};
     end
 
