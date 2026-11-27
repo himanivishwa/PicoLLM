@@ -5,6 +5,8 @@
 //16 rows
 // output is 3 bits
 
+//this is what decides the grammar
+
 module transition_table(
     input wire [2:0] token,
     input wire coin,
@@ -15,7 +17,7 @@ module transition_table(
     always @(*)begin
         
         case ({token,coin})
-            4'd0: next = 3'd1;
+            4'd0: next = 3'd1;  //if the input equals the left side, then do the right side
             4'd1: next = 3'd2;
             4'd2: next = 3'd3;
             4'd3: next = 3'd4;
