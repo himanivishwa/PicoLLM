@@ -9,6 +9,7 @@
 module lfsr (
     input wire clk,
     input  wire rst_n,     // reset_n - low to reset
+
     input wire step,
 
     output wire[7:0] state,

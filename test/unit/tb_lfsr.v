@@ -41,8 +41,14 @@ module tb_lfsr;
     initial begin
         $dumpfile("lfsr.vcd");
         $dumpvars(0,tb_lfsr);
-        for(i=0; i< 256; i = i+1) seen[i] = 0;
-        expected[0] = 8'h4A; expected[1] = 8'h95; expected[2] = 8'h2A;
+        
+        for(i=0; i< 256; i = i+1) begin
+            seen[i] = 0;
+        end
+
+        expected[0] = 8'h4A;
+        expected[1] = 8'h95;
+        expected[2] = 8'h2A;
 
         do_reset;
 
@@ -53,7 +59,7 @@ module tb_lfsr;
             
         
         //check hold, no step no change
-        repeat(10) @(negedge clk);
+        repeat(10) @(negedge clk);  //wait for 10 negative clock edges
 
         if (state !== 8'hA5)begin
             $display("FAILED HOLD %h",state); errors = errors + 1; 
