@@ -16,23 +16,25 @@ module transition_table(
     //index = token *2 +coin
     always @(*)begin
         
+        //3'd0 =THE , 3'd1 =CAT , 3'd2 =DOG ,3'd3 =SAT ,3'd4 =RAN , 3'd5 =ON , 3'd6 =MAT ,3'd7 = . 
+
         case ({token,coin})
-            4'd0: next = 3'd1;  //if the input equals the left side, then do the right side
-            4'd1: next = 3'd2;
-            4'd2: next = 3'd3;
-            4'd3: next = 3'd4;
-            4'd4: next = 3'd3;
-            4'd5: next = 3'd4;
-            4'd6: next = 3'd5;
-            4'd7: next = 3'd7;
-            4'd8: next = 3'd5;
-            4'd9: next = 3'd7;
-            4'd10: next = 3'd0;
-            4'd11: next = 3'd6;
-            4'd12: next = 3'd7;
-            4'd13: next = 3'd0;
-            4'd14: next = 3'd0;
-            4'd15: next = 3'd0;
+            4'b000_0: next = 3'd1;  //if the input equals the left side, then do the right side
+            4'b000_1: next = 3'd2;  // token: 000,coin: 1
+            4'b001_0: next = 3'd3;
+            4'b001_1: next = 3'd4;
+            4'b010_0: next = 3'd3;
+            4'b010_1: next = 3'd4;
+            4'b011_0: next = 3'd5;
+            4'b011_1: next = 3'd7;
+            4'b100_0: next = 3'd5;
+            4'b100_1: next = 3'd7;
+            4'b101_0: next = 3'd0;
+            4'b101_1: next = 3'd6;
+            4'b110_0: next = 3'd7;
+            4'b110_1: next = 3'd0;
+            4'b111_0: next = 3'd0;
+            4'b111_1: next = 3'd0;
 
             default: next = 3'd0;
         endcase
