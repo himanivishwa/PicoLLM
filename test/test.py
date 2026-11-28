@@ -99,4 +99,6 @@ async def test_Pico_LLM(dut):
         phrase.append(WORDS[got])
 
     dut._log.info(f"coin counts: {counts}")
+    dut._log.info(f"generated phrase: " + " ".join(phrase[:50]))
     assert 400 < counts[0] < 600 ,"coins looks biased"
+    
