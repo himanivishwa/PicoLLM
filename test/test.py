@@ -5,8 +5,8 @@ import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles
 
-WORDS = 
-
+WORDS = ["THE","CAT","DOG","SAT","RAN","ON","MAT","."]
+LETTERS = [ord(w[0]) for w in WORDS]
 
 #TRAS_TABLE[token] = (next: if coin 0, next: if coin 1)
 TRANS_TABLE = {
@@ -74,4 +74,19 @@ async def test_Pico_LLM(dut):
     assert token_of(dut) == model.token
 
     counts = {0: 0, 1: 0}
-    phrase = [WORDS]
+    phrase = [WORDS[token_of(dut)]]
+
+    for n in range(1000):
+        coin = model.step()
+        counts[coin] += 1
+
+        await press_step(dut)
+
+        got = token_of(dut)
+
+        assert got == model.token, f"step {n}: {got}, model {model.token}"
+        assert int(dut.uo_out.value)  == LETTERS[got], "ASCII output mismatch"
+        phrase.append(WORDS[got])
+
+    dut._log.info(f"coin counts: {counts}")
+    assert 400 < counts[0] < 600 ,"coins looks biased"
