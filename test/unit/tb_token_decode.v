@@ -12,7 +12,7 @@ module tb_token_decode;
     wire [7:0] ascii;
 
     integer i;
-    integer errors;
+    integer errors = 0;
 
     reg [7:0] letters [0:7];
 
@@ -81,6 +81,7 @@ module tb_token_decode;
         end
 
         else $display("FAILED %0d errors",errors);
+        $finish;
     end
 
 
