@@ -4,17 +4,16 @@ module tb_step_edge;
     wire step_pulse;                       // wire: things we watch
     integer pulses = 0;
 
-    step_edge dut (.clk(clk), .rst_n(rst_n),
-                   .step_in(step_in), .step_pulse(step_pulse));
+    step_edge dut (.clk(clk), .rst_n(rst_n), .step_in(step_in), .step_pulse(step_pulse));
 
-    always #5 clk = ~clk;                  // flips every 5 ns: 100 MHz clock
+    always #5 clk = ~clk;                  // wait 5ns and flip
 
     always @(posedge clk)                  // count pulses seen
         if (step_pulse) pulses <= pulses + 1;
 
-    // hold the button high for n clocks, then release.
-    // The #3 offsets make the input asynchronous to the clock.
-    task press(input integer n);
+    // hold the button high for n clocks then release
+    task press;
+        input integer n;
         begin
             #3 step_in = 1;
             repeat (n) @(posedge clk);
