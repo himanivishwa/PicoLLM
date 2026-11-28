@@ -34,6 +34,7 @@ module tt_um_Pico_LLM (
   assign uio_oe = 8'b0000_0111;      // output enable pins uio[0] uio[1] uio[2]
 
   //unused wires 
-  wire _unused = &{ena, uio_in, ui_in[7:1], lfsr_state[7:1], 1'b0};
+  wire _unused = &{ena, uio_in, ui_in[7:1], lfsr_state, 1'b0};
 
 endmodule
+
