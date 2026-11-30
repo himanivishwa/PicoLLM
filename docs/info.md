@@ -13,6 +13,10 @@ this is just a tiny language model which works as a markov chain to guess the ne
 
 ## How to test
 
+ui[0] - input - step: a rising edge advances one word
+uo[7:0] - output - ascii code of the first letter of the current words
+uio[2:0] - output - word number 0 to 7
+
 1. hold rst_n low for a few clocks, then release it , uo[7:0] then shows 0x54 'T' for the word THE
 2. raise ui[0], keep it high for 3 clock cycles then lower it 
 3. read the word on uo[7:0]
