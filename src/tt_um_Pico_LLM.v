@@ -23,7 +23,7 @@ module tt_um_Pico_LLM (
   wire [7:0] ascii;
 
   //dot is the port name inside trans table, and the parentheses hold the testbench signal
-  step_edge        u_step    (.clk(clk), .rst_n(rst_n), .step_in(ui_in[0]), .step_pulse(step));
+  step_edge        u_step    (.clk(clk), .rst_n(rst_n), .step_in(ui_in[0]), .step_pulse(step));  //connect step_edge to step (step goes into token register input)
   lfsr             u_lfsr    (.clk(clk), .rst_n(rst_n), .step(step), .state(lfsr_state), .coin(coin));
   transition_table u_table   (.token(token), .coin(coin), .next(next));
   token_register   u_token   (.clk(clk), .rst_n(rst_n), .step(step), .next(next), .token(token));

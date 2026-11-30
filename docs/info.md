@@ -13,8 +13,14 @@ this is just a tiny language model which works as a markov chain to guess the ne
 
 ## How to test
 
-Explain how to use your project, tbd
+1. hold rst_n low for a few clocks, then release it , uo[7:0] then shows 0x54 'T' for the word THE
+2. raise ui[0], keep it high for 3 clock cycles then lower it 
+3. read the word on uo[7:0]
+
+Letter codes on `uo[7:0]`: T = 0x54, C = 0x43, D = 0x44, S = 0x53, R = 0x52, O = 0x4F, M = 0x4D, . = 0x2E.
+
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any, tbd
+A step source for ui[0] : a microcontroller pin
+a logic analyzer on uo[7:0] and uio[2:0] to see the output
